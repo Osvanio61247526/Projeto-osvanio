@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Táxi Pet - Táxi Pet Brasil</title>
+    
+    <!-- Folhas de Estilo (CSS) -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="agendamento.css">
+    
+    <!-- Font Awesome (Ícones Oficiais) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+    <!-- ==========================================
+         CABEÇALHO & NAVEGAÇÃO PADRÃO
+         ========================================== -->
+    <header class="site-header">
+        <nav class="area-navegacao">
+            <a href="index.html" class="logo-link">
+                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil" width="200" height="100">
+            </a>
+            
+            <ul class="menu-header">
+                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a class="icones ativo" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i> Agendar Viagem</a></li>
+                <li><a class="icones" href="frota.html"><i class="fa-solid fa-van-shuttle"></i> Nossa Frota</a></li>
+                <li><a class="icones" href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a class="icones" href="clinica.html"><i class="fa-solid fa-hospital"></i> Clínica</a></li>
+                <li><a class="icones" href="condutor.html"><i class="fa-solid fa-user"></i> Condutor</a></li>
+                <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
+                <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
+                <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL (FORMULÁRIO)
+         ========================================== -->
+    <main class="container">
+        <div class="form-container">
+            <h1>Agende a Viagem do seu Pet</h1>
+            <p class="subtitle">Preencha os dados abaixo e envie o seu pedido direto para o nosso WhatsApp.</p>
+
+            <form id="formAgendamento">
+                
+                <!-- PASSO 1: Dados do Tutor -->
+                <fieldset>
+                    <legend><i class="fa-solid fa-user"></i> Dados do Tutor</legend>
+                    
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Ex: Maria Silva">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp / Telefone</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(61) 99999-9999">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="maria@email.com">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- PASSO 2: Dados do Pet -->
+                <fieldset>
+                    <legend><i class="fa-solid fa-paw"></i> Dados do Pet</legend>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome-pet">Nome do Pet</label>
+                            <input type="text" id="nome-pet" name="nome_pet" required placeholder="Ex: Thor">
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-pet">Espécie</label>
+                            <select id="tipo-pet" name="especie" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="Cachorro">Cachorro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="porte-pet">Porte do Animal</label>
+                            <select id="porte-pet" name="porte" required>
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="Pequeno (Até 10kg)">Pequeno (Até 10kg)</option>
+                                <option value="Médio (11kg a 25kg)">Médio (11kg a 25kg)</option>
+                                <option value="Grande (Acima de 25kg)">Grande (Acima de 25kg)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>O tutor vai acompanhar?</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="acompanhante" value="Sim" checked> Sim
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="acompanhante" value="Não (O pet vai sozinho)"> Não
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- PASSO 3: Detalhes da Corrida -->
+                <fieldset>
+                    <legend><i class="fa-solid fa-route"></i> Detalhes do Percurso</legend>
+                    
+                    <div class="form-group">
+                        <label for="origem">Endereço de Origem</label>
+                        <input type="text" id="origem" name="origem" required placeholder="Ex: Setor Sul, Quadra 05, Gama - DF">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destino">Endereço de Destino (Clínica / Pet Shop)</label>
+                        <input type="text" id="destino" name="destino" required placeholder="Ex: Clínica VetGama, Setor Central - DF">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="data">Data da Viagem</label>
+                            <input type="date" id="data" name="data" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Horário</label>
+                            <input type="time" id="hora" name="hora" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacoes">Observações (Opcional)</label>
+                        <textarea id="observacoes" name="observacoes" placeholder="Ex: Precisa de caixa de transporte grande, pet dócil, ida e volta..."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-enviar">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar Agendamento pelo WhatsApp
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         RODAPÉ DO SITE
+         ========================================== -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Conecte o seu arquivo JavaScript aqui (ajuste o nome se necessário) -->
+    <script src="js/agendamento.js"></script>
+
+</body>
+</html>

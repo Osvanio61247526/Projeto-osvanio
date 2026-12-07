@@ -1,0 +1,332 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA DE CORES (NOSSOS SERVIÇOS - AZUL MARINHO)
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+:root {
+  --primary: rgb(7, 160, 207);
+  --primary-hover: rgb(65, 125, 214);
+  --secondary: rgb(5, 28, 128);
+  --dark: #2c3e50;
+  --white: #f0f8ff;
+  --pure-white: #ffffff;
+  --border: #d0e4f5;
+  --light: #f4f8fb;
+  --input-bg: #fafafa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--secondary);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   CONTAINER PRINCIPAL
+   ========================================================================== */
+.container {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 135px 1.5rem 3.5rem 1.5rem !important;
+  flex: 1;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.services-header h1 {
+  font-size: 2.2rem;
+  color: var(--secondary);
+  margin-bottom: 0.6rem;
+}
+
+.services-header h1 span {
+  color: var(--secondary);
+}
+
+.services-header p {
+  font-size: 1.05rem;
+  color: var(--secondary);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   GRADE DE SERVIÇOS (CARDS)
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 3.5rem;
+}
+
+.service-card {
+  background: var(--pure-white);
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--primary);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(7, 160, 207, 0.12);
+}
+
+.service-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--white);
+  color: var(--secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  margin: 0 auto 1.5rem;
+  border: 1.5px solid var(--border);
+}
+
+.service-card h3 {
+  font-size: 1.35rem;
+  color: var(--secondary);
+  margin-bottom: 0.9rem;
+}
+
+.service-card p {
+  color: var(--secondary);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   TABELA DE PREÇOS / ROTAS
+   ========================================================================== */
+.pricing-section {
+  background: var(--pure-white);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  margin-bottom: 3.5rem;
+}
+
+.pricing-section h2 {
+  text-align: center;
+  color: var(--secondary);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  color: var(--secondary);
+}
+
+th {
+  background-color: var(--white);
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+td i {
+  color: var(--secondary);
+  margin-right: 6px;
+}
+
+/* ==========================================================================
+   SEGUNDA FAIXA AZUL (CHAMADA PARA AÇÃO / CTA)
+   ========================================================================== */
+.cta-section {
+  text-align: center;
+  background-color: var(--white);
+  border: 1.5px solid var(--border);
+  border-top: 5px solid var(--primary);
+  padding: 3.25rem 1.75rem;
+  margin-top: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+}
+
+.cta-section h2 {
+  font-size: 1.8rem;
+  color: var(--secondary);
+  margin-bottom: 0.6rem;
+}
+
+.cta-section p {
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  color: var(--secondary);
+}
+
+.btn-schedule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary);
+  color: var(--pure-white);
+  padding: 1rem 2.5rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.15s;
+  box-shadow: 0 4px 15px rgba(7, 160, 207, 0.25);
+}
+
+.btn-schedule:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-schedule i {
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+footer,
+.site-footer {
+  background-color: var(--dark);
+  color: var(--pure-white);
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TABLET E CELULAR)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .container {
+    padding-top: 2.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    padding: 8px 15px 12px 15px !important;
+    scrollbar-width: none;
+  }
+
+  .menu-header::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-header li {
+    flex-shrink: 0 !important;
+  }
+
+  .menu-header .icones {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 50px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  .container {
+    padding: 2rem 1rem 2.5rem 1rem !important;
+  }
+
+  .services-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .pricing-section {
+    padding: 1.5rem 1rem;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  tr {
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    padding: 0.5rem;
+    background: var(--light);
+  }
+  
+  td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    padding-left: 45%;
+    text-align: right;
+    font-size: 0.95rem;
+    color: var(--secondary);
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+  
+  td:before {
+    content: attr(data-label);
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 40%;
+    font-weight: 600;
+    text-align: left;
+    color: var(--secondary);
+  }
+
+  .cta-section {
+    padding: 2.2rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn-schedule {
+    width: 100%;
+    border-radius: 50px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,336 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA DE CORES (PAGAMENTO / CHECKOUT)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root { 
+  --primary: rgb(7, 160, 207); 
+  --primary-hover: rgb(65, 125, 214); 
+  --secondary: rgb(5, 28, 128); 
+  
+  --dark: #2c3e50; 
+  --white: #ffffff; 
+  --pure-white: #ffffff; 
+  --border: #d0e4f5; 
+  --light: #f4f8fb; 
+  --text-muted: #555555; 
+  --input-bg: #ffffff; 
+
+  --shadow: 0 6px 20px rgba(44, 62, 80, 0.08);
+  --radius: 10px;
+  --transition: all 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--dark);
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   CONTAINER CENTRALIZADO DO CHECKOUT
+   ========================================================================== */
+.checkout-container {
+  width: 100%;
+  max-width: 520px;
+  margin: 120px auto 3rem auto;
+  padding: 0 1.25rem;
+  flex: 1;
+}
+
+.payment-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--primary);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 32px 28px;
+}
+
+.payment-title {
+  color: var(--secondary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* Seletores de Método (Cartão, Pix, Boleto) */
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.method-option {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.method-option input[type="radio"] {
+  display: none;
+}
+
+.method-option span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.method-option:hover {
+  border-color: var(--primary);
+  background-color: var(--light);
+}
+
+.method-option:has(input:checked) {
+  border-color: var(--secondary);
+  background-color: var(--light);
+  box-shadow: 0 0 0 2px var(--secondary);
+}
+
+.method-option:has(input:checked) span {
+  color: var(--secondary);
+}
+
+/* Subtítulo da Seção Interna */
+.section-subtitle {
+  color: var(--dark);
+  font-size: 1.05rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+
+/* Transição suave para exibir/ocultar dados do cartão */
+.payment-details {
+  transition: opacity 0.3s ease, max-height 0.3s ease, margin-bottom 0.3s ease;
+  max-height: 450px;
+  opacity: 1;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.payment-details.hidden {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+/* Caixas de instruções (Pix e Boleto) */
+.pix-instructions, 
+.boleto-instructions {
+  background-color: var(--light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+.pix-instructions p, 
+.boleto-instructions p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--dark);
+}
+
+.pix-instructions p:not(:last-child), 
+.boleto-instructions p:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+/* Inputs e Labels */
+.form-group {
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px; /* Evita zoom automático no celular */
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--input-bg);
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(7, 160, 207, 0.15);
+}
+
+/* Linha Lado a Lado (Validade e CVV) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Botão de Pagamento */
+.btn-submit, 
+.btn-pay {
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--pure-white);
+  border: none;
+  border-radius: var(--radius);
+  padding: 15px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(7, 160, 207, 0.2);
+  margin-top: 10px;
+}
+
+.btn-submit:hover, 
+.btn-pay:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(65, 125, 214, 0.28);
+}
+
+.btn-submit:active, 
+.btn-pay:active {
+  transform: translateY(0);
+}
+
+/* Selo de Segurança */
+.security-badge {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Rodapé */
+footer,
+.site-footer {
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+  padding: 22px 15px;
+  font-size: 0.9rem;
+  color: var(--pure-white);
+  background-color: var(--dark);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .checkout-container {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Botões do menu alinhados na mesma linha no celular */
+  .menu-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    padding: 8px 15px 12px 15px !important;
+    scrollbar-width: none;
+  }
+
+  .menu-header::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-header li {
+    flex-shrink: 0 !important;
+  }
+
+  .menu-header .icones {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 50px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Botão de Pagamento arredondado para toque no celular */
+  .btn-submit,
+  .btn-pay {
+    border-radius: 50px;
+    min-height: 52px;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(7, 160, 207, 0.3);
+  }
+
+  .btn-submit:active,
+  .btn-pay:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-container {
+    margin: 1.25rem auto 2rem auto;
+    padding: 0 0.85rem;
+  }
+
+  .payment-card {
+    padding: 24px 18px;
+  }
+
+  .payment-title {
+    font-size: 1.3rem;
+  }
+
+  .method-option {
+    padding: 10px 4px;
+  }
+
+  .method-option span {
+    font-size: 0.82rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

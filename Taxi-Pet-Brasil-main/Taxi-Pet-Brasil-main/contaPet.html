@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta Pet - Táxi Pet Brasil</title>
+    
+    <!-- Folhas de Estilo (CSS) -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="contaPet.css">
+    
+    <!-- Font Awesome (Ícones Oficiais) -->
+    <link rel="stylesheet" href="https://cloudflare.com" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- CABEÇALHO & NAVEGAÇÃO PADRÃO -->
+    <header class="site-header">
+        <nav class="area-navegacao">
+            <a href="index.html" class="logo-link">
+                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil" width="200" height="100">
+            </a>
+            
+            <ul class="menu-header">
+                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a class="icones" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i> Agendar Viagem</a></li>
+                <li><a class="icones" href="frota.html"><i class="fa-solid fa-van-shuttle"></i> Nossa Frota</a></li>
+                <li><a class="icones" href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a class="icones" href="clinica.html"><i class="fa-solid fa-hospital"></i> Clínica</a></li>
+                <li><a class="icones" href="condutor.html"><i class="fa-solid fa-user"></i> Condutor</a></li>
+                <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
+                <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
+                <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
+                <li><a class="icones" href="servicos.html"><i class="fa-solid fa-concierge-bell"></i> Nossos Serviços</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PAINEL DO CLIENTE (DASHBOARD) -->
+    <div class="dashboard-container">
+        
+        <!-- Menu Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <div class="profile-summary">
+                <div class="avatar"><i class="fa-solid fa-circle-user" style="font-size: 40px;"></i></div>
+                <!-- Preenchido automaticamente pelo JS com os dados do Tutor -->
+                <h3 id="boasVindasTutor">Carregando...</h3>
+                <p id="dadosContatoTutor"></p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="contaPet.html" class="active"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a href="agendamento.html"><i class="fa-solid fa-car"></i> Nova Corrida</a></li>
+                <li><a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
+                <li><a href="pagamento.html"><i class="fa-solid fa-wallet"></i> Formas de Pagamento</a></li>
+                <li><a href="#" id="btnSair" style="color: #dc3545;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </aside>
+
+        <!-- Área de Conteúdo Principal -->
+        <main class="main-content">
+            
+            <section class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 class="card-title" style="margin: 0;">Meus Pets Cadastrados</h2>
+                    <button id="btnToggleFormPet" class="btn-small" style="padding: 8px 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">+ Adicionar Pet</button>
+                </div>
+
+                <!-- Formulário Oculto para Adicionar Novo Pet -->
+                <div id="boxNovoPet" style="display: none; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #d0e4f5; margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 15px; color: #2c3e50;">Cadastrar Novo Pet</h3>
+                    <form id="formNovoPet">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Nome do Pet *</label>
+                                <input type="text" id="novoNomePet" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Espécie / Raça *</label>
+                                <input type="text" id="novaEspeciePet" placeholder="Ex: Cão / Poodle" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Porte *</label>
+                                <select id="novoPortePet" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                                    <option value="">Selecione...</option>
+                                    <option value="Pequeno">Pequeno</option>
+                                    <option value="Médio">Médio</option>
+                                    <option value="Grande">Grande</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Temperamento *</label>
+                                <input type="text" id="novoTemperamentoPet" placeholder="Ex: Dócil, Agitado..." required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Observações / Alertas</label>
+                            <input type="text" id="novasObservacoesPet" placeholder="Ex: Alergias, medicamentos..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <button type="submit" style="padding: 10px 18px; background-color: #07a0cf; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Salvar Pet</button>
+                    </form>
+                </div>
+                
+                <!-- O JavaScript vai desenhar SOMENTE os pets do usuário aqui dentro -->
+                <div class="pet-grid" id="listaPetsContainer"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- RODAPÉ PADRÃO -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/contaPet.js"></script>
+</body>
+</html>

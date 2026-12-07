@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Corridas - Táxi Pet Brasil</title>
+    
+    <!-- Folhas de Estilo (CSS) -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="contaPet.css">
+    
+    <!-- Font Awesome (Ícones Oficiais) -->
+    <link rel="stylesheet" href="https://cloudflare.com" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- ==========================================
+         CABEÇALHO & NAVEGAÇÃO PADRÃO
+         ========================================== -->
+    <header class="site-header">
+        <nav class="area-navegacao">
+            <a href="index.html" class="logo-link">
+                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil" width="200" height="100">
+            </a>
+            
+            <ul class="menu-header">
+                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a class="icones" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i> Agendar Viagem</a></li>
+                <li><a class="icones" href="frota.html"><i class="fa-solid fa-van-shuttle"></i> Nossa Frota</a></li>
+                <li><a class="icones" href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a class="icones" href="clinica.html"><i class="fa-solid fa-hospital"></i> Clínica</a></li>
+                <li><a class="icones" href="condutor.html"><i class="fa-solid fa-user"></i> Condutor</a></li>
+                <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
+                <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
+                <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         PAINEL DO CLIENTE (DASHBOARD - HISTÓRICO)
+         ========================================== -->
+    <div class="dashboard-container">
+        
+        <!-- Menu Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <div class="profile-summary">
+                <div class="avatar"><i class="fa-solid fa-circle-user" style="font-size: 40px;"></i></div>
+                <h3 id="boasVindasTutor">Carregando...</h3>
+                <p id="dadosContatoTutor"></p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a href="agendamento.html"><i class="fa-solid fa-car"></i> Nova Corrida</a></li>
+                <li><a href="historico.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
+                <li><a href="pagamento.html"><i class="fa-solid fa-wallet"></i> Formas de Pagamento</a></li>
+                <li><a href="#" id="btnSair" style="color: #dc3545;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
+            </ul>
+        </aside>
+
+        <!-- Área de Conteúdo Principal -->
+        <main class="main-content">
+            
+            <section class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2 class="card-title" style="margin: 0;"><i class="fa-solid fa-clock-rotate-left" style="color: #07a0cf;"></i> Histórico de Corridas</h2>
+                    <a href="agendamento.html" class="btn-small" style="padding: 8px 14px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; font-weight: 500; font-size: 14px;">
+                        + Agendar Nova Corrida
+                    </a>
+                </div>
+
+                <!-- Filtro rápido por status -->
+                <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+                    <label for="filtroStatus" style="font-weight: 500; font-size: 14px; color: #555;">Filtrar por status:</label>
+                    <select id="filtroStatus" style="padding: 6px 12px; border: 1px solid #d0e4f5; border-radius: 4px; background-color: #fafafa; color: #2c3e50;">
+                        <option value="todos">Todas as corridas</option>
+                        <option value="Concluída">Concluídas</option>
+                        <option value="Agendada">Agendadas</option>
+                        <option value="Cancelada">Canceladas</option>
+                    </select>
+                </div>
+                
+                <!-- Container onde as corridas serão renderizadas -->
+                <div id="listaHistoricoContainer" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         RODAPÉ PADRÃO
+         ========================================== -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
+    </footer>
+    <script src="js/historico.js"></script>
+</body>
+</html>

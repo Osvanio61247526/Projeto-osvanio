@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forma de Pagamento - Táxi Pet Brasil</title>
+    
+    <!-- Folhas de Estilo (CSS) -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="pagamento.css">
+    
+    <!-- Font Awesome (Ícones Oficiais) -->
+    <link rel="stylesheet" href="https://cloudflare.com" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+</head>
+<body>
+
+    <!-- ==========================================
+         CABEÇALHO & NAVEGAÇÃO PADRÃO
+         ========================================== -->
+    <header class="site-header">
+        <nav class="area-navegacao">
+            <a href="index.html" class="logo-link">
+                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil" width="200" height="100">
+            </a>
+            
+            <ul class="menu-header">
+                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a class="icones" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i> Agendar Viagem</a></li>
+                <li><a class="icones" href="frota.html"><i class="fa-solid fa-van-shuttle"></i> Nossa Frota</a></li>
+                <li><a class="icones" href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
+                <li><a class="icones" href="clinica.html"><i class="fa-solid fa-hospital"></i> Clínica</a></li>
+                <li><a class="icones" href="condutor.html"><i class="fa-solid fa-user"></i> Condutor</a></li>
+                <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
+                <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
+                <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
+                  <li><a class="icones" href="servicos.html"><i class="fa-solid fa-concierge-bell"></i> Nossos Serviços</a></li>
+            </ul>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         CONTEÚDO DE PAGAMENTO
+         ========================================== -->
+    <div class="checkout-container">
+        <form action="/processar-pagamento" method="POST" class="payment-card">
+            <h3 class="payment-title">Escolha a Forma de Pagamento</h3>
+
+            <!-- Seleção do Método -->
+            <div class="payment-methods">
+                <label class="method-option" for="cartao">
+                    <input type="radio" id="cartao" name="metodo_pagamento" value="cartao" checked onchange="mudarMetodoPagamento('cartao')">
+                    <span> Cartão de Crédito</span>
+                </label>
+                <label class="method-option" for="debito">
+                    <input type="radio" id="debito" name="metodo_pagamento" value="debito" onchange="mudarMetodoPagamento('debito')">
+                    <span> Cartão de Débito</span>
+                </label>
+                <label class="method-option" for="pix">
+                    <input type="radio" id="pix" name="metodo_pagamento" value="pix" onchange="mudarMetodoPagamento('pix')">
+                    <span> Pix</span>
+                </label>
+                <label class="method-option" for="dinheiro">
+                    <input type="radio" id="dinheiro" name="metodo_pagamento" value="dinheiro" onchange="mudarMetodoPagamento('dinheiro')">
+                    <span>Dinheiro</span>
+                </label>
+            </div>
+
+            <!-- Seção de Dados do Cartão (Crédito ou Débito) - Removido o 'required' bruto das tags -->
+            <div id="dados-cartao" class="payment-details">
+                <h4 id="titulo-cartao" class="section-subtitle">Dados do Cartão de Crédito</h4>
+                <div class="form-group">
+                    <label for="nome_cartao">Nome no Cartão</label>
+                    <input type="text" id="nome_cartao" name="nome_cartao" class="form-control" placeholder="Como está no cartão">
+                </div>
+                <div class="form-group">
+                    <label for="numero_cartao">Número do Cartão</label>
+                    <input type="text" id="numero_cartao" name="numero_cartao" class="form-control" placeholder="0000 0000 0000 0000">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="validade">Validade</label>
+                        <input type="text" id="validade" name="validade" class="form-control" placeholder="MM/AA">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" class="form-control" placeholder="123">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção do Pix -->
+            <div id="dados-pix" class="payment-details hidden">
+                <h4 class="section-subtitle">Pagamento via Pix</h4>
+                <div class="pix-instructions">
+                    <p>O código QR Pix será gerado após finalizar a compra.</p>
+                    <p><strong>Dica:</strong> O pagamento por Pix é aprovado instantaneamente!</p>
+                </div>
+            </div>
+
+            <!-- Seção do Boleto -->
+            <div id="dados-boleto" class="payment-details hidden">
+                <h4 class="section-subtitle">Pagamento via Boleto</h4>
+                <div class="boleto-instructions">
+                    <p>O boleto bancário será gerado após a finalização do pedido.</p>
+                    <p> <strong>Aviso:</strong> Boletos podem levar até 3 dias úteis para serem compensados.</p>
+                </div>
+            </div>
+
+            <!-- Seção de Dinheiro -->
+            <div id="dados-dinheiro" class="payment-details hidden">
+                <h4 class="section-subtitle">Pagamento em Dinheiro</h4>
+                <div class="dinheiro-instructions">
+                    <p>O pagamento será realizado diretamente ao motorista na execução do serviço.</p>
+                    <div class="form-group form-group-inline">
+                        <label for="troco">Precisa de troco para quanto? (Deixe em branco se não precisar)</label>
+                        <input type="text" id="troco" name="troco" class="form-control" placeholder="Ex: R$ 50,00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão para enviar o formulário -->
+        <button type="submit" class="btn-pay">Finalizar pagamento</button>
+        </form>
+    </div>
+
+    <!-- ==========================================
+         RODAPÉ PADRÃO
+         ========================================== -->
+    <footer class="site-footer" style="text-align: center; padding: 20px; margin-top: 40px;">
+        <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/pagamento.js"></script>
+</body> 
+</html>

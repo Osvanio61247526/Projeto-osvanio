@@ -1,0 +1,413 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA DE CORES (CONTA PET / DASHBOARD)
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+:root {
+    --primary: rgb(7, 160, 207);
+    --primary-hover: rgb(65, 125, 214);
+    --secondary: rgb(5, 28, 128);
+    
+    --dark: #2c3e50;
+    --white: #f0f8ff;
+    --pure-white: #ffffff;
+    --border: #d0e4f5;
+    --light: #f4f8fb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif; 
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   CONTAINER PRINCIPAL DO PAINEL (SIDEBAR + CONTEÚDO)
+   ========================================================================== */
+.dashboard-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 120px auto 2.5rem auto !important;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    flex: 1;
+}
+
+/* Menu Lateral (Perfil do Tutor) */
+.sidebar {
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    padding: 2rem 1.5rem 1.5rem 1.5rem !important;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+.profile-summary {
+    text-align: center;
+    padding-top: 10px !important;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+
+.avatar {
+    width: 80px !important;
+    height: 80px !important;
+    background-color: var(--border) !important;
+    color: var(--primary) !important;
+    border: 2px solid var(--primary) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 2.5rem !important;
+    margin: 0 auto 1rem auto !important;
+    position: static !important;
+    overflow: hidden !important;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-summary h3 {
+    font-size: 1.15rem;
+    color: var(--dark);
+}
+
+.profile-summary p {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar-menu li a:hover, 
+.sidebar-menu li a.active {
+    background-color: var(--border);
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   PAINEL DE CONTEÚDO PRINCIPAL
+   ========================================================================== */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+}
+
+.card {
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 100%;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Lista de Pets Cadastrados */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.pet-item-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    background: linear-gradient(135deg, #0084ff, #0066cc);
+    color: var(--pure-white);
+    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.2);
+}
+
+.pet-avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--pure-white);
+    overflow: hidden;
+}
+
+.pet-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pet-details h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--pure-white);
+}
+
+.pet-details p {
+    font-size: 0.85rem;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+}
+
+.badge-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    font-weight: 700;
+    background-color: var(--pure-white);
+    color: var(--secondary);
+    margin-top: 0.4rem;
+}
+
+/* Histórico de Corridas (Tabela) */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 520px; /* Garante que a tabela deslize para o lado no celular sem espremer */
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.data-table th, 
+.data-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+    background-color: #0f4994;
+    font-weight: 600;
+    color: var(--pure-white);
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-pill.concluido { 
+    background-color: #e8f5e9; 
+    color: #1b5e20; 
+}
+
+.status-pill.agendado { 
+    background-color: #fff3e0; 
+    color: #e65100; 
+}
+
+/* Botões */
+.btn-small {
+    background-color: var(--primary);
+    color: var(--pure-white);
+    border: none;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s, transform 0.15s;
+}
+
+.btn-small:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--secondary);
+    color: var(--secondary);
+}
+
+.btn-secondary-outline:hover {
+    background-color: var(--secondary);
+    color: var(--pure-white);
+}
+
+/* Rodapé */
+footer,
+.site-footer {
+    background-color: var(--dark);
+    color: var(--pure-white);
+    text-align: center;
+    padding: 1.75rem 1rem;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================================================== */
+@media (max-width: 1120px) {
+    .dashboard-container {
+        margin-top: 2rem !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Transforma o menu lateral em botões horizontais no celular */
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .sidebar-menu li a {
+        margin-bottom: 0;
+        padding: 0.65rem 1rem;
+        background-color: var(--light);
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Botões do menu principal no topo alinhados na mesma linha */
+    .menu-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 10px !important;
+        padding: 8px 15px 12px 15px !important;
+        scrollbar-width: none;
+    }
+
+    .menu-header::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu-header li {
+        flex-shrink: 0 !important;
+    }
+
+    .menu-header .icones {
+        background-color: rgba(255, 255, 255, 0.22) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
+        border-radius: 50px !important;
+        padding: 10px 18px !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+
+    .btn-small {
+        border-radius: 50px;
+        padding: 0.75rem 1.3rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        margin: 1.25rem auto 2rem auto !important;
+        padding: 0 0.85rem;
+    }
+
+    .sidebar {
+        padding: 1.5rem 1rem !important;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .card-title {
+        justify-content: center;
+    }
+
+    .btn-small {
+        justify-content: center;
+        width: 100%;
+    }
+}
