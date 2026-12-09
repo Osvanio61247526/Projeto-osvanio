@@ -79,6 +79,10 @@ body {
 }
 
 .service-card {
+  
+  object-fit: contain; /* Garante que a imagem caiba inteira sem cortar ou esticar */
+   display: block;      /* Permite centralizar com margem automática */
+  margin: 0 auto 1.5rem auto; 
   background: var(--pure-white);
   padding: 2.5rem 2rem;
   border-radius: 12px;
@@ -91,7 +95,7 @@ body {
 
 .service-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 28px rgba(7, 160, 207, 0.12);
+  box-shadow: 0 8px 28px rgba(7, 160, 207, 0.12);
 }
 
 .service-icon {
@@ -106,6 +110,17 @@ body {
   font-size: 1.85rem;
   margin: 0 auto 1.5rem;
   border: 1.5px solid var(--border);
+  
+}
+.imagemservico {
+  max-width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  fit-content: contain;
+
+
 }
 
 .service-card h3 {
