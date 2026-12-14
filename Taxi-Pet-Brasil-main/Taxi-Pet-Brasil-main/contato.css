@@ -23,9 +23,10 @@
   box-sizing: border-box;
   font-family: 'Roboto', sans-serif; 
 }
-
+ /* corrigindo a parte dos icones cabesalho barra de rolagem sobreposta */
 html, body {
-  height: 100%;
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
 }
 
@@ -37,6 +38,11 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+.hero{
+  
+  padding-top:200px;
+}
+
 
 /* ==========================================================================
    ESTRUTURA PRINCIPAL DA PÁGINA DE CONTATO
