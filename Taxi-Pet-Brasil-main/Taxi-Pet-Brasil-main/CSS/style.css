@@ -139,6 +139,15 @@ main {
   flex: 1;
 }
 
+.beneficioimagem {
+  width: 110px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  margin-left: 110px;
+}
+
 section {
   width: 100%;
   max-width: var(--max-width);
