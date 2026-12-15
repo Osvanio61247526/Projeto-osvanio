@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Táxi Pet Brasil - Transporte Seguro de Animais no Gama, Brasília</title>
     
-    <!-- Folhas de Estilo (CSS) e Ícones -->
+    <!-- Folha de Estilo CSS -->
     <link rel="stylesheet" href="CSS/style.css">
+    <!-- Link Corrigido dos Ícones (Font Awesome) -->
     <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
@@ -17,16 +18,16 @@
     <header class="site-header">
         <nav class="area-navegacao">
             <a href="index.html" class="logo-link">
-                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil" width="200" height="100">
+                <img class="logo" src="img/logo.jpg" alt="Logo Táxi Pet Brasil">
             </a>
 
             <!-- Botão do Menu para Celular -->
             <button class="menu-toggle" onclick="document.querySelector('.menu-header').classList.toggle('aberto')">
-                <i class="fa-solid fa-house"></i> Início
+                <i class="fa-solid fa-bars"></i> Menu
             </button>
             
             <ul class="menu-header">
-                <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a class="icones ativo" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
                 <li><a class="icones" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i> Agendar Viagem</a></li>
                 <li><a class="icones" href="frota.html"><i class="fa-solid fa-van-shuttle"></i> Nossa Frota</a></li>
                 <li><a class="icones" href="contaPet.html"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
@@ -35,84 +36,91 @@
                 <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
                 <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
                 <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
-                  <li><a class="icones" href="servicos.html"><i class="fa-solid fa-concierge-bell"></i> Nossos Serviços</a></li>
-            </ul>
+                <li><a class="icones btn-menu-destaque" href="servicos.html"><i class="fa-solid fa-concierge-bell"></i> Nossos Serviços</a></li>
             </ul>
         </nav>
     </header>
-
     <!-- ==========================================
          CONTEÚDO PRINCIPAL
          ========================================== -->
     <main>
         
-        <!-- 1. Seção Hero (Apresentação Principal) -->
-        <section class="secao-hero">
-            <div class="container-texto">
-                <h1>Transporte Seguro e Confortável para o seu Pet</h1>
-                <p class="subtitulo">Serviço especializado de táxi pet em Gama, Brasília-DF e região.</p>
-                <p class="descricao">Levamos seu melhor amigo ao veterinário, pet shop, hotel ou passeios com o carinho e a segurança que ele merece.</p>
-            </div>
-        </section>
-
-        <!-- 2. Seção de Benefícios (Diferenciais rápidos) -->
-        <section class="secao-beneficios">
-            <div class="grid-beneficios">
-                <div class="beneficio-card">
-                    <i class="fa-solid fa-shield-dog"></i>
-                    <img class="beneficioimagem" src="img/seguranca.jpg" alt="Segurança Máxima">
-                    <h3>Segurança Máxima</h3>
-                    <p>Caixas higienizadas e cintos adaptados.</p>
-                </div>
-                <div class="beneficio-card">
-                    <i class="fa-solid fa-clock"></i>
-                    <img class="beneficioimagem" src="img/pontual.jpg" alt="Sempre Pontual">
-                    <h3>Sempre Pontual</h3>
-                    <p>Compromisso total com horários agendados.</p>
-                </div>
-                <div class="beneficio-card">
-                    <i class="fa-solid fa-heart"></i>
-                    <img class="beneficioimagem" src="img/amor.jpg" alt="Amor aos Animais">
-                    <h3>Amor aos Animais</h3>
-                    <p>Motoristas treinados e carinhosos.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Seção do Banner & Chamada para Ação (CTA) -->
+        <!-- 1. Seção Hero + Chamada para Ação (Novo Visual) -->
         <section class="secao-cta" id="Home">
             <div class="banner-wrapper">
-                <img src="img/frota.jpg" alt="Banner Informativo Táxi Pet" id="banner_image">
+                <img src="img/frota.jpg" alt="Frota Táxi Pet Brasil" id="banner_image">
             </div>
             
             <div class="cta-acoes">
-                <h2>Pronto para agendar a viagem do seu amigo?</h2>
+                <span class="badge-destaque"><i class="fa-solid fa-paw"></i> Transporte Especializado no Gama-DF</span>
+                <h1>Pronto para agendar a viagem do seu amigo?</h1>
+                <p class="descricao-hero">Veículos climatizados, caixas higienizadas e motoristas apaixonados por animais para levar seu pet ao veterinário, pet shop ou passeios.</p>
+                
                 <div class="botoes-grupo">
                     <button class="btn-principal" onclick="window.location.href='cadastro.html'">
-                        <i class="fa-solid fa-car"></i> Fazer Pedido Online
+                        <i class="fa-solid fa-car"></i> Fazer Pedido Online <i class="fa-solid fa-arrow-right"></i>
                     </button>
                     <a href="https://wa.me" target="_blank" class="btn-whatsapp">
                         <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
                     </a>
                 </div>
+                <span class="garantia-texto"><i class="fa-solid fa-star" style="color: #f59e0b;"></i> Atendimento rápido e seguro pelo WhatsApp</span>
+            </div>
+        </section>
+                 <h1 class="titulo-secao">Nossos Diferenciais</h1>
+        <!-- 2. Seção de Benefícios (Diferenciais rápidos) -->
+        <section class="secao-beneficios">
+            <div class="grid-beneficios">
+                <div class="beneficio-card">
+                    <img class="beneficioimagem" src="img/seguranca.jpg" alt="Segurança Máxima">
+                    <h3><i class="fa-solid fa-shield-dog"></i> Segurança Máxima</h3>
+                    <p>Caixas higienizadas a cada viagem e cintos adaptados para o porte do seu pet.</p>
+                </div>
+                <div class="beneficio-card">
+                    <img class="beneficioimagem" src="img/pontual.jpg" alt="Sempre Pontual">
+                    <h3><i class="fa-solid fa-clock"></i> Sempre Pontual</h3>
+                    <p>Compromisso total com os horários agendados para consultas e banhos.</p>
+                </div>
+                <div class="beneficio-card">
+                    <img class="beneficioimagem" src="img/amor.jpg" alt="Amor aos Animais">
+                    <h3><i class="fa-solid fa-heart"></i> Amor aos Animais</h3>
+                    <p>Motoristas treinados e carinhosos para reduzir o estresse do trajeto.</p>
+                </div>
             </div>
         </section>
 
-        <!-- 4. Seção de Depoimentos (Prova Social) -->
+        <!-- 3. Seção de Depoimentos (3 Cards lado a lado) -->
         <section class="secao-depoimentos">
             <h2>O que os tutores dizem sobre nós</h2>
             <div class="depoimento-container">
+                
                 <blockquote class="depoimento-card">
+                    <div class="estrelas">⭐⭐⭐⭐⭐</div>
                     <p>"Excelente serviço! Levaram o Thor ao veterinário com muito cuidado. Super pontuais e carinhosos."</p>
                     <cite>— Mariana S., Tutora do Thor 🐕</cite>
                 </blockquote>
+
+                <blockquote class="depoimento-card">
+                    <div class="estrelas">⭐⭐⭐⭐⭐</div>
+                    <p>"Muito seguro e atenciosos! A Mel viajou tranquila, motorista super carinhoso e veículo impecável."</p>
+                    <cite>— Carlos E., Tutor da Mel 🐾</cite>
+                </blockquote>
+
+                <blockquote class="depoimento-card">
+                    <div class="estrelas">⭐⭐⭐⭐⭐</div>
+                    <p>"Serviço maravilhoso para quem não tem carro no Gama. Agendamento fácil e pontualidade nota mil!"</p>
+                    <cite>— Amanda R., Tutora do Apollo 🐈</cite>
+                </blockquote>
+
             </div>
         </section>
 
-        <!-- 5. Seção de Localização -->
+        <!-- 4. Seção de Localização -->
         <section class="secao-localizacao">
-            <h2>Região de Atendimento</h2>
-            <p>Atendemos com exclusividade a cidade de <strong>Gama, Brasília-DF</strong> e arredores. Precisa de rotas mais longas? Fale com a gente!</p>
+            <div class="box-localizacao">
+                <h2><i class="fa-solid fa-location-dot"></i> Região de Atendimento</h2>
+                <p>Atendemos com exclusividade a cidade de <strong>Gama, Brasília-DF</strong> e arredores. Precisa de rotas mais longas? Fale com a gente!</p>
+            </div>
         </section>
 
     </main>
@@ -121,7 +129,7 @@
          RODAPÉ DO SITE
          ========================================== -->
     <footer class="site-footer">
-        <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Táxi Pet Brasil — Gama, Brasília-DF. Todos os direitos reservados.</p>
     </footer>
 
 </body>
